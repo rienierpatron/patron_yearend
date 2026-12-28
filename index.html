@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07140f">
+  <meta name="description" content="Paskuhan at year-end reunion ng Angkan Patron. Sample invitation — Quilo-Quilo South Padre Garcia Batangas, 30 December 2026.">
+  <meta property="og:title" content="Paskuhan ng Angkan Patron · 30 Dec 2026">
+  <meta property="og:description" content="Year-end clan reunion sa Lipa. Handaan, monito-monita, at pabitin. Sample details for now.">
+  <title>Paskuhan 2026 · Angkan Patron</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon fill='%23e7c56a' points='32,4 38,24 60,24 42,36 48,56 32,44 16,56 22,36 4,24 26,24'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,680&family=Great+Vibes&family=Outfit:wght@380;500;650&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07140f;
+      --bg-raise: #10261c;
+      --card: #fbf6ec;
+      --ink: #1c140c;
+      --muted: #6a5644;
+      --gold: #e7c56a;
+      --gold-2: #f8e7b0;
+      --red: #9d2c2c;
+      --red-2: #c4483c;
+      --pine: #1f6b45;
+      --line: rgba(231, 197, 106, 0.45);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+      --stage: 560px;
+      --dock: 84px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--gold-2);
+      font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      background:
+        radial-gradient(ellipse at 50% -8%, rgba(231, 197, 106, 0.2), transparent 46%),
+        radial-gradient(circle at 8% 18%, rgba(196, 72, 60, 0.16), transparent 26%),
+        radial-gradient(circle at 92% 70%, rgba(31, 107, 69, 0.28), transparent 28%),
+        var(--bg);
+      -webkit-tap-highlight-color: transparent;
+    }
+    body::before {
+      content: "";
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 12% 30%, rgba(248, 231, 176, 0.45) 0 1px, transparent 2px),
+        radial-gradient(circle at 78% 22%, rgba(248, 231, 176, 0.35) 0 1px, transparent 2px),
+        radial-gradient(circle at 30% 78%, rgba(248, 231, 176, 0.3) 0 1px, transparent 2px),
+        radial-gradient(circle at 88% 88%, rgba(248, 231, 176, 0.28) 0 1px, transparent 2px);
+      background-size: 180px 220px, 240px 260px, 200px 240px, 260px 200px;
+      opacity: 0.45;
+      z-index: 0;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .stage {
+      width: min(var(--stage), 100%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      padding-bottom: calc(var(--dock) + env(safe-area-inset-bottom));
+    }
+
+    .garland {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 0;
+      position: relative;
+    }
+    .garland::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: calc(14px + env(safe-area-inset-top));
+      height: 8px;
+      border-bottom: 1.5px solid rgba(231, 197, 106, 0.55);
+      border-radius: 50%;
+    }
+    .bulb {
+      width: 11px;
+      height: 15px;
+      border-radius: 8px 8px 9px 9px;
+      background: var(--c);
+      box-shadow: 0 0 10px var(--c);
+      position: relative;
+      z-index: 1;
+      animation: twinkle 2.4s ease-in-out infinite;
+      animation-delay: var(--d);
+    }
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 5px;
+      height: 4px;
+      background: #d7c48a;
+      border-radius: 1px;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.55; filter: saturate(0.8); }
+      50% { opacity: 1; filter: saturate(1.2); }
+    }
+
+    .hero {
+      padding: 4px 22px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .parols {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .parol {
+      width: 108px;
+      overflow: visible;
+      transform-origin: 50% 0;
+      animation: sway 4.8s ease-in-out infinite;
+      filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.35));
+    }
+    .parol.b { width: 78px; margin-top: 22px; animation-delay: -1.6s; }
+    .parol.c { width: 86px; margin-top: 14px; animation-delay: -3s; }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5.5deg); }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 14px 0 0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .eyebrow {
+      margin: 16px 0 0;
+      font-family: "Great Vibes", cursive;
+      font-size: 2rem;
+      color: var(--gold-2);
+      line-height: 1;
+    }
+    h1 {
+      margin: 6px 0 0;
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 680;
+      font-size: clamp(2.7rem, 12vw, 4.3rem);
+      letter-spacing: -0.03em;
+      line-height: 0.9;
+      color: #fff8ea;
+    }
+    h1 span {
+      display: block;
+      font-size: 0.62em;
+      font-weight: 520;
+      letter-spacing: 0.01em;
+      color: var(--gold);
+    }
+    .script {
+      margin: 12px 0 0;
+      font-family: "Great Vibes", cursive;
+      font-size: 1.7rem;
+      color: #f3d7d2;
+      line-height: 1.1;
+    }
+    .when {
+      margin: 8px 0 0;
+      color: rgba(248, 231, 176, 0.86);
+      font-size: 0.98rem;
+    }
+    .count {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .count div {
+      background: rgba(255, 248, 236, 0.06);
+      border: 1px solid rgba(231, 197, 106, 0.28);
+      border-radius: 14px;
+      padding: 10px 4px 8px;
+    }
+    .count strong {
+      display: block;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.45rem, 7vw, 1.9rem);
+      color: #fff;
+      line-height: 1;
+    }
+    .count span {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      margin-top: 18px;
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 18px;
+      min-height: 52px;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+    }
+    .btn-gold { background: var(--gold); color: #24180b; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--gold-2);
+      border: 1px solid var(--line);
+    }
+    .btn-red { background: var(--red); color: #fff8f4; }
+    #form .btn-red { width: 100%; }
+    .btn:focus-visible, .play:focus-visible, a:focus-visible {
+      outline: 3px solid var(--gold-2);
+      outline-offset: 2px;
+    }
+    main { padding: 0 16px 10px; }
+    section { margin: 14px 0; }
+    .card {
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 22px 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .kicker {
+      margin: 0;
+      color: var(--red);
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 4px 0 8px;
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 680;
+      font-size: clamp(1.7rem, 7vw, 2.15rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .lede { margin: 0 0 12px; color: var(--muted); }
+    .letter {
+      margin: 0;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.18rem;
+      line-height: 1.45;
+      font-weight: 520;
+    }
+    .sign {
+      margin: 14px 0 0;
+      color: var(--red);
+      font-family: "Great Vibes", cursive;
+      font-size: 1.7rem;
+    }
+
+    .facts { display: grid; gap: 10px; margin-top: 14px; }
+    .fact {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding-top: 10px;
+      border-top: 1px solid rgba(28, 20, 12, 0.08);
+    }
+    .fact b {
+      color: var(--red);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .fact p { margin: 0; }
+    .row-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .card a.btn { text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; }
+
+    .timeline { list-style: none; margin: 8px 0 0; padding: 0; }
+    .timeline li {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 10px;
+      padding: 11px 0;
+      border-top: 1px solid rgba(28, 20, 12, 0.08);
+    }
+    .timeline time {
+      color: var(--red);
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    .timeline strong { display: block; }
+    .timeline span { color: var(--muted); font-size: 0.95rem; }
+
+    .menu {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .menu li {
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 12px 10px;
+      border: 1px solid rgba(157, 44, 44, 0.08);
+    }
+    .menu em {
+      display: block;
+      font-style: normal;
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 680;
+      font-size: 1.02rem;
+      line-height: 1.2;
+    }
+    .menu span { color: var(--muted); font-size: 0.82rem; }
+
+    .games { display: grid; gap: 8px; margin-top: 12px; }
+    .game {
+      padding: 12px 12px 11px;
+      border-radius: 14px;
+      background: #fff8ef;
+      border: 1px dashed rgba(157, 44, 44, 0.28);
+    }
+    .game strong { display: block; font-family: Fraunces, Georgia, serif; font-size: 1.12rem; }
+    .game span { color: var(--muted); font-size: 0.92rem; }
+
+    .scroller {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 4px 2px 12px;
+      margin: 8px -4px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .scroller::-webkit-scrollbar { height: 0; }
+    .branch {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      border-top: 4px solid var(--gold);
+    }
+    .branch:nth-child(2) { border-top-color: var(--red-2); }
+    .branch:nth-child(3) { border-top-color: var(--pine); }
+    .branch:nth-child(4) { border-top-color: #c47b2b; }
+    .branch:nth-child(5) { border-top-color: #2f5d8c; }
+    .branch:nth-child(6) { border-top-color: #7a3e6d; }
+    .branch b { display: block; font-family: Fraunces, Georgia, serif; font-size: 1.2rem; }
+    .branch span { color: var(--muted); font-size: 0.92rem; }
+    .hint { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .notes { display: grid; gap: 8px; margin-top: 10px; }
+    .note {
+      margin: 0;
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .note p { margin: 0; }
+    .note footer { margin-top: 6px; color: var(--red); font-size: 0.88rem; }
+
+    .rules { margin: 8px 0 0; padding-left: 18px; }
+    .rules li { margin: 6px 0; }
+    .budget {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #2a120f;
+      color: var(--gold-2);
+    }
+    .budget strong {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+    }
+
+    label { display: block; font-weight: 650; font-size: 0.92rem; margin: 12px 0 6px; }
+    input, select {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(28, 20, 12, 0.16);
+      background: #fff;
+      color: var(--ink);
+      padding: 13px 12px;
+      font-size: 16px;
+    }
+    input:focus, select:focus {
+      outline: 3px solid rgba(231, 197, 106, 0.85);
+      border-color: #b8923e;
+    }
+    .name-list {
+      margin: 8px 0 0;
+      padding: 12px 12px 12px 34px;
+      list-style: disc;
+      border: 1px solid rgba(28, 20, 12, 0.16);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .name-list li { padding: 2px 0; }
+    #namesEmpty { margin: 8px 0 0; }
+    .names-download { margin-top: 12px; }
+
+    footer.foot {
+      padding: 8px 22px 18px;
+      text-align: center;
+      color: rgba(248, 231, 176, 0.78);
+      font-size: 0.92rem;
+    }
+    footer.foot a { color: var(--gold); }
+    .tiny { font-size: 0.8rem; color: rgba(248, 231, 176, 0.55); }
+
+    .dock {
+      position: fixed;
+      z-index: 5;
+      left: 50%;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(var(--stage), calc(100% - 16px));
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 10px 8px 8px;
+      border-radius: 18px;
+      background: rgba(12, 28, 21, 0.92);
+      border: 1px solid rgba(231, 197, 106, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+    }
+    .play {
+      width: 52px;
+      height: 52px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--gold);
+      color: #24180b;
+      font-size: 1.15rem;
+    }
+    .dock strong { display: block; font-size: 0.95rem; color: #fff8ea; }
+    .dock .sub { color: var(--gold); font-size: 0.78rem; }
+    .eq { display: inline-flex; gap: 2px; height: 10px; margin-left: 4px; vertical-align: middle; }
+    .eq i {
+      display: block;
+      width: 2px;
+      height: 10px;
+      background: var(--gold);
+      transform-origin: bottom;
+      transform: scaleY(0.3);
+    }
+    .playing .eq i { animation: eq 0.9s ease-in-out infinite; }
+    .playing .eq i:nth-child(2) { animation-delay: 0.15s; }
+    .playing .eq i:nth-child(3) { animation-delay: 0.28s; }
+    @keyframes eq {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
+    }
+    .vol { display: flex; align-items: center; }
+    .vol input {
+      width: 72px;
+      padding: 0;
+      background: transparent;
+      accent-color: var(--gold);
+      border: 0;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--dock) + env(safe-area-inset-bottom) + 8px);
+      transform: translateX(-50%) translateY(12px);
+      background: #fff8ea;
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 6;
+      width: max-content;
+      max-width: calc(100% - 32px);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .float-parol { display: none; }
+
+    @media (min-width: 720px) {
+      .menu { grid-template-columns: 1fr 1fr 1fr; }
+      .branch { flex-basis: 46%; }
+      .hero-actions, .row-btns { flex-direction: row; }
+      .hero-actions .btn, .row-btns .btn, .row-btns a.btn { flex: 1; }
+    }
+    @media (min-width: 980px) {
+      .float-parol {
+        display: block;
+        position: fixed;
+        width: 220px;
+        z-index: 0;
+        opacity: 0.55;
+        pointer-events: none;
+      }
+      .float-parol.left { left: 4vw; top: 12vh; }
+      .float-parol.right { right: 4vw; top: 38vh; width: 180px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg class="float-parol left" viewBox="0 0 120 156" aria-hidden="true"></svg>
+  <svg class="float-parol right" viewBox="0 0 120 156" aria-hidden="true"></svg>
+
+  <div class="stage">
+    <div class="garland" aria-hidden="true">
+      <i class="bulb" style="--c:#e24b4b;--d:0s"></i>
+      <i class="bulb" style="--c:#e7c56a;--d:.3s"></i>
+      <i class="bulb" style="--c:#3d9a62;--d:.6s"></i>
+      <i class="bulb" style="--c:#f2efe4;--d:.2s"></i>
+      <i class="bulb" style="--c:#e24b4b;--d:.8s"></i>
+      <i class="bulb" style="--c:#e7c56a;--d:.4s"></i>
+      <i class="bulb" style="--c:#3d9a62;--d:.1s"></i>
+      <i class="bulb" style="--c:#f2efe4;--d:.7s"></i>
+      <i class="bulb" style="--c:#e24b4b;--d:.5s"></i>
+    </div>
+
+    <header class="hero">
+      <div class="parols" id="parols">
+        <svg class="parol b" viewBox="0 0 120 156" aria-hidden="true"></svg>
+        <svg class="parol" viewBox="0 0 120 156" role="img" aria-label="Parol"></svg>
+        <svg class="parol c" viewBox="0 0 120 156" aria-hidden="true"></svg>
+      </div>
+      <!-- <p class="pill">Sample details · Angkan reunion</p> -->
+      <p class="eyebrow">Maligayang Pasko</p>
+      <h1>Angkan<br><span>Patron</span></h1>
+      <p class="script">Paskuhan at Year-End Reunion</p>
+      <p class="when">Miyerkules · 30 December 2026 · Quilo-Quilo South Padre Garcia Batangas</p>
+      <div class="count" aria-label="Countdown to the reunion">
+        <div><strong id="dd">00</strong><span>Araw</span></div>
+        <div><strong id="hh">00</strong><span>Oras</span></div>
+        <div><strong id="mm">00</strong><span>Min</span></div>
+        <div><strong id="ss">00</strong><span>Seg</span></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-ghost" href="#rsvp">Mag-RSVP</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- <section class="card" id="liham">
+        <p class="kicker">Liham ng angkan</p>
+        <h2>Bukas ang bahay.</h2>
+        <p class="letter">Mga apo, pamangkin, at kapamilya — sa huling Miyerkules ng taon, balik-bahay tayo sa Lipa. Magdala ng ulam kung kaya, ng kwento kung malayo ang biyahe, at ng isang awit na pwede sa videoke. Hindi na tayo bumabata, kaya ngayon na ang Pasko.</p>
+        <p class="sign">Lolo Pedro at Lola Remedios</p>
+      </section> -->
+
+      <!-- <section class="card" id="laro">
+        <p class="kicker">Palaro</p>
+        <h2>May pabitin pa rin.</h2>
+        <div class="games">
+          <div class="game"><strong>Pabitin</strong><span>Mga apo muna, tapos ang mga tito na hindi umamin na sasali.</span></div>
+          <div class="game"><strong>Agawan ng kendi</strong><span>Isang bilog, isang senyas ni Ate Joy, tapos takbo.</span></div>
+          <div class="game"><strong>Bring Me</strong><span>Isang lumang 5-piso, isang baby picture, isang bagay na pula.</span></div>
+          <div class="game"><strong>Harana ng apo</strong><span>Isang carol bawat sangay. Hindi kailangan tuwid ang nota.</span></div>
+        </div>
+      </section> -->
+
+      <section class="card" id="rsvp">
+        <p class="kicker">RSVP</p>
+        <h2>Ilista ka namin.</h2>
+        <p class="lede">Ilagay ang pangalan mo. Kung may katulad na pangalan, lagyan ng pananda (kunwari Pulo, Maugat). Gagamitin ang mga pangalan sa raffle.</p>
+        <form id="form">
+          <label for="name">Pangalan</label>
+          <input id="name" name="name" required maxlength="100" autocomplete="name" placeholder="hal. Kris Piños">
+          <div style="height:12px"></div>
+          <button class="btn btn-red" type="submit">Ilista ako</button>
+        </form>
+        <p class="kicker" style="margin-top:18px">Mga nakalista</p>
+        <ul class="name-list" id="guestNames" aria-label="Mga pangalan sa RSVP"></ul>
+        <p class="hint" id="namesEmpty">Wala pang nakalista.</p>
+        <a class="btn btn-ghost names-download" href="/api/names">I-download ang names.txt</a>
+      </section>
+    </main>
+
+    <!-- <footer class="foot">
+      <p>Para sa angkan, ngayon at sa susunod pang mga Pasko.</p>
+      <p><a href="tel:+639175550130">Ate Liza · 0917 555 0130</a></p>
+      <p class="tiny">Placeholder invitation. Palitan ang pangalan, petsa, lugar, at menu bago ipasa sa group chat. Ang musika ay orihinal na himig.</p>
+    </footer> -->
+  </div>
+
+  <div class="dock" role="region" aria-label="Paskong Masaya na kanta">
+    <button class="play" id="play" type="button" aria-pressed="false" aria-label="Patugtugin ang Paskong Masaya">▶</button>
+    <div>
+      <strong id="track">Paskong Masaya <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></strong>
+      <div class="sub" id="trackSub">pasko2.mp3 · sinusubukang patugtugin</div>
+    </div>
+    <label class="vol"><span class="sr">Volume</span><input id="vol" type="range" min="0" max="1" step="0.01" value="0.55"></label>
+  </div>
+  <audio id="paskoAudio" src="pasko2.mp3" autoplay preload="metadata" loop aria-hidden="true"></audio>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const PAROL = `
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="42%" r="58%">
+          <stop offset="0" stop-color="#fff6d2"/>
+          <stop offset="0.45" stop-color="#e7c56a"/>
+          <stop offset="1" stop-color="#8e2424"/>
+        </radialGradient>
+        <linearGradient id="capiz" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fffaf0"/>
+          <stop offset="1" stop-color="#f0d48a"/>
+        </linearGradient>
+      </defs>
+      <line x1="60" y1="0" x2="60" y2="12" stroke="#e7c56a" stroke-width="1.6"/>
+      <polygon points="60.0,10.0 72.9,44.2 109.5,45.9 80.9,68.8 90.6,104.1 60.0,84.0 29.4,104.1 39.1,68.8 10.5,45.9 47.1,44.2" fill="url(#glow)" stroke="#f8e7b0" stroke-width="2"/>
+      <polygon points="60.0,34.0 67.1,52.3 86.6,53.3 71.4,65.7 76.5,84.7 60.0,74.0 43.5,84.7 48.6,65.7 33.4,53.3 52.9,52.3" fill="url(#capiz)" stroke="#9d2c2c" stroke-width="1.4"/>
+      <polygon points="60.0,50.0 62.9,58.0 71.4,58.3 64.8,63.5 67.1,71.7 60.0,67.0 52.9,71.7 55.2,63.5 48.6,58.3 57.1,58.0" fill="#9d2c2c"/>
+      <circle cx="60" cy="60" r="3.2" fill="#fff8e4"/>
+      <path d="M50 98 C44 116 36 124 40 146" fill="none" stroke="#c4483c" stroke-width="3" stroke-linecap="round"/>
+      <path d="M60 102 C62 122 56 130 60 150" fill="none" stroke="#e7c56a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M70 98 C78 116 86 124 80 146" fill="none" stroke="#1f6b45" stroke-width="3" stroke-linecap="round"/>`;
+
+    document.querySelectorAll(".parol, .float-parol").forEach((el, i) => {
+      const uid = "p" + i;
+      el.innerHTML = PAROL
+        .replaceAll("glow", "glow" + uid)
+        .replaceAll("capiz", "capiz" + uid);
+      el.setAttribute("aria-hidden", el.classList.contains("b") || el.classList.contains("c") || el.classList.contains("float-parol") ? "true" : "false");
+    });
+
+    const party = new Date("2026-12-30T16:00:00+08:00").getTime();
+    const pad = (n) => String(n).padStart(2, "0");
+    function tickClock() {
+      const diff = party - Date.now();
+      const el = (id, v) => { document.getElementById(id).textContent = v; };
+      if (diff <= 0) {
+        el("dd", "00"); el("hh", "00"); el("mm", "00"); el("ss", "00");
+        document.querySelector(".when").textContent = "Nandito na ang araw · Quilo-Quilo South Padre Garcia Batangas";
+        return;
+      }
+      const s = Math.floor(diff / 1000);
+      el("dd", pad(Math.floor(s / 86400)));
+      el("hh", pad(Math.floor((s % 86400) / 3600)));
+      el("mm", pad(Math.floor((s % 3600) / 60)));
+      el("ss", pad(s % 60));
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    const toast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => t.classList.remove("show"), 2400);
+    };
+
+    const form = document.getElementById("form");
+    const nameInput = document.getElementById("name");
+    const guestNames = document.getElementById("guestNames");
+    let names = [];
+    const namesEmpty = document.getElementById("namesEmpty");
+    const submitButton = form.querySelector("button[type='submit']");
+
+    function normalizeName(name) {
+      return name.normalize("NFKC").trim().replace(/\s+/gu, " ").toLocaleLowerCase("en-US");
+    }
+
+    function renderNames() {
+      guestNames.replaceChildren(...names.map((name) => {
+        const item = document.createElement("li");
+        item.textContent = name;
+        return item;
+      }));
+      namesEmpty.hidden = names.length > 0;
+    }
+
+    async function loadNames() {
+      const response = await fetch("/api/rsvp", { headers: { Accept: "application/json" } });
+      if (!response.ok) throw new Error(`RSVP list request failed (${response.status})`);
+      const data = await response.json();
+      if (!Array.isArray(data.names) || data.names.some((name) => typeof name !== "string")) {
+        throw new Error("RSVP list response has an invalid shape");
+      }
+      names = data.names;
+      renderNames();
+    }
+
+    loadNames().catch((error) => {
+      console.error("Hindi ma-load ang shared RSVP list.", error);
+      toast("Hindi ma-load ang listahan. Subukan ulit mamaya.");
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = nameInput.value.normalize("NFKC").trim().replace(/\s+/gu, " ");
+      if (!name) {
+        nameInput.value = "";
+        nameInput.focus();
+        toast("Ilagay muna ang pangalan mo");
+        return;
+      }
+      if (names.some((existing) => normalizeName(existing) === normalizeName(name))) {
+        toast("May nakalista na sa pangalang ito");
+        return;
+      }
+      submitButton.disabled = true;
+      try {
+        const response = await fetch("/api/rsvp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ name })
+        });
+        const data = await response.json();
+        if (response.status === 409) {
+          await loadNames();
+          toast("May nakalista na sa pangalang ito");
+          return;
+        }
+        if (!response.ok || !Array.isArray(data.names)) {
+          throw new Error(data.error || `RSVP save failed (${response.status})`);
+        }
+        names = data.names;
+        renderNames();
+        form.reset();
+        toast("Nadagdag na ang pangalan mo");
+      } catch (error) {
+        console.error("Hindi ma-save ang pangalan sa shared RSVP list.", error);
+        toast("Hindi ma-save ang pangalan. Subukan ulit mamaya.");
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    const audio = document.getElementById("paskoAudio");
+    const playButton = document.getElementById("play");
+    const trackSub = document.getElementById("trackSub");
+    const dock = document.querySelector(".dock");
+    const volume = document.getElementById("vol");
+    audio.volume = Number(volume.value);
+
+    function updatePlaybackUI() {
+      const playing = !audio.paused && !audio.ended;
+      playButton.setAttribute("aria-pressed", playing ? "true" : "false");
+      playButton.textContent = playing ? "❚❚" : "▶";
+      playButton.setAttribute("aria-label", playing ? "I-pause ang Paskong Masaya" : "Patugtugin ang Paskong Masaya");
+      dock.classList.toggle("playing", playing);
+    }
+
+    function reportPlaybackError(error) {
+      updatePlaybackUI();
+      if (error && error.name === "NotAllowedError") {
+        trackSub.textContent = "I-tap ang play · hinarang ang autoplay";
+        return;
+      }
+      const mediaError = audio.error;
+      const messages = {
+        1: "Nakansela ang pag-play ng kanta",
+        2: "May problema sa pag-load ng pasko2.mp3",
+        3: "Hindi ma-decode ang pasko2.mp3",
+        4: "Hindi makita o suportado ang pasko2.mp3"
+      };
+      const message = mediaError ? messages[mediaError.code] || "May problema sa pag-play ng pasko2.mp3" : "Hindi mabuksan ang pasko2.mp3";
+      console.error("Hindi mapatugtog ang pasko2.mp3.", error, mediaError);
+      trackSub.textContent = message;
+      toast(message);
+    }
+
+    function playMusic() {
+      try {
+        const playback = audio.play();
+        if (playback) playback.catch(reportPlaybackError);
+      } catch (error) {
+        reportPlaybackError(error);
+      }
+    }
+
+    function toggle() {
+      if (audio.paused) playMusic();
+      else audio.pause();
+    }
+
+    audio.addEventListener("play", () => {
+      trackSub.textContent = "pasko2.mp3 · tumutugtog";
+      updatePlaybackUI();
+    });
+    audio.addEventListener("pause", () => {
+      trackSub.textContent = "pasko2.mp3 · naka-pause";
+      updatePlaybackUI();
+    });
+    audio.addEventListener("error", () => {
+      reportPlaybackError(audio.error || new Error("Hindi mabasa ang pasko.mp3"));
+    });
+    playButton.addEventListener("click", toggle);
+    volume.addEventListener("input", () => {
+      audio.volume = Number(volume.value);
+    });
+    playMusic();
+  </script>
+</body>
+</html>
