@@ -587,7 +587,7 @@
       <p class="eyebrow">Maligayang Pasko</p>
       <h1><span>Angkan Ng</span>Patron</h1>
       <p class="script">Paskuhan at Year-End Reunion</p>
-      <p class="when">Miyerkules · 30 December 2026 · 4:00 PM PHT · Quilo-Quilo South Padre Garcia Batangas</p>
+      <p class="when">Miyerkules · 30 December 2026 · 3:00 PM PHT · Quilo-Quilo South Padre Garcia Batangas</p>
       <div class="count" aria-label="Countdown to the reunion">
         <div><strong id="dd">00</strong><span>Araw</span></div>
         <div><strong id="hh">00</strong><span>Oras</span></div>
@@ -683,14 +683,14 @@
       el.setAttribute("aria-hidden", el.classList.contains("b") || el.classList.contains("c") || el.classList.contains("float-parol") ? "true" : "false");
     });
 
-    const party = new Date("2026-12-30T16:00:00+08:00").getTime();
+    const party = new Date("2026-12-30T15:00:00+08:00").getTime();
     const pad = (n) => String(n).padStart(2, "0");
     function tickClock() {
       const diff = party - Date.now();
       const el = (id, v) => { document.getElementById(id).textContent = v; };
       if (diff <= 0) {
         el("dd", "00"); el("hh", "00"); el("mm", "00"); el("ss", "00");
-        document.querySelector(".when").textContent = "Nandito na ang araw · 4:00 PM PHT · Quilo-Quilo South Padre Garcia Batangas";
+        document.querySelector(".when").textContent = "Nandito na ang araw · 3:00 PM PHT · Quilo-Quilo South Padre Garcia Batangas";
         return;
       }
       const s = Math.floor(diff / 1000);
