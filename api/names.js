@@ -9,11 +9,11 @@ module.exports = async function namesTxt(req, res) {
 
   try {
     const names = await getNames();
-    const contents = names.map((name) => `- ${name}`).join("\n");
+    const contents = names.join(", ");
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader("Content-Disposition", 'attachment; filename="names.txt"');
-    res.status(200).send(contents ? `${contents}\n` : "");
+    res.status(200).send(contents);
   } catch (error) {
     console.error("Unable to export names.txt.", error);
     res.status(500).send("Unable to export names.txt.");
