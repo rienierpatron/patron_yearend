@@ -9,3 +9,7 @@ RSVP names are stored in a PostgreSQL database so every visitor sees the same li
 3. Deploy the project. The RSVP API creates its table automatically on the first request.
 
 For local development, set `DATABASE_URL` and run the project with `vercel dev`; opening `index.html` directly does not provide the API functions.
+
+## Palaro participant page
+
+Open `/yearend.html` to register a participant as bata or matanda. The first submission creates the `yearend_bata` and `yearend_matanda` tables automatically. Names are unique within each table, ignoring case and repeated whitespace.
